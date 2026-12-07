@@ -1,5 +1,5 @@
 // Lưu tiến độ học viên vào Netlify Blobs.
-// Biến môi trường trên Netlify: CLASS_CODE (mã lớp, mặc định PAN01), TEACHER_PASSWORD (bắt buộc để xem kết quả).
+// Biến môi trường trên Netlify: CLASS_CODE (mã lớp, bắt buộc), TEACHER_PASSWORD (bắt buộc để xem kết quả).
 import { getStore } from '@netlify/blobs';
 
 const json = (o, status = 200) => Response.json(o, { status });
@@ -18,8 +18,8 @@ export default async (req) => {
     return json({ students: students.filter(Boolean) });
   }
 
-  const CODE = (process.env.CLASS_CODE || 'PAN01').trim().toUpperCase();
-  if (String(b.code || '').trim().toUpperCase() !== CODE) return json({ error: 'bad-code' }, 403);
+  const CODE = (process.env.CLASS_CODE || '').trim().toUpperCase();
+  if (!CODE || String(b.code || '').trim().toUpperCase() !== CODE) return json({ error: 'bad-code' }, 403);
   const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const key = slug(name);
   if (!key) return json({ error: 'bad-name' }, 400);
